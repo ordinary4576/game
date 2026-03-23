@@ -5,7 +5,7 @@
 
 class Bullet {
 public:
-    Bullet(float x, float y, float xVel, float yVel, const sf::Texture &texture) 
+    Bullet(float x, float y, float xVel, float yVel, const sf::Texture &texture)
         : velocity(xVel, yVel) {
         sprite.setTexture(texture);
         sprite.setPosition(x, y);
@@ -20,8 +20,14 @@ public:
         window.draw(sprite);
     }
 
+    // Player bullet going off top of screen
     bool isOffScreen() const {
         return sprite.getPosition().y + sprite.getGlobalBounds().height < 0;
+    }
+
+    // Enemy bullet going off bottom of screen
+    bool isOffScreenDown() const {
+        return sprite.getPosition().y > 820.0f;
     }
 
     sf::FloatRect getBounds() const {
